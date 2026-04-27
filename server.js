@@ -2,14 +2,15 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const os = require("os");
 
 const PORT = Number(process.env.PORT || 4567);
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "umarxgamer04@gmail.com";
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "CoffeeAdmin2026!";
 const SHOP_WHATSAPP = process.env.SHOP_WHATSAPP || "94771813023";
 const SHOP_EMAIL = process.env.SHOP_EMAIL || "umarxgamer04@gmail.com";
-const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
-const DB_FILE = path.join(DATA_DIR, "database.json");
+let DATA_DIR = process.env.DATA_DIR || path.join(__dirname, "data");
+let DB_FILE = path.join(DATA_DIR, "database.json");
 const SESSION_TTL_MS = 1000 * 60 * 60 * 12;
 
 const mimeTypes = {
@@ -81,9 +82,7 @@ const defaultMenu = [
 ];
 
 function ensureDb() {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR);
-  }
+  ensureDataDir();
 
   if (!fs.existsSync(DB_FILE)) {
     writeDb({
@@ -121,6 +120,29 @@ function ensureDb() {
   }
 
   writeDb(db);
+}
+
+function ensureDataDir() {
+  const candidates = [
+    DATA_DIR,
+    path.join(__dirname, "data"),
+    path.join(os.tmpdir(), "coffee-shop-website-data"),
+  ];
+
+  for (const candidate of candidates) {
+    try {
+      if (!fs.existsSync(candidate)) {
+        fs.mkdirSync(candidate, { recursive: true });
+      }
+      DATA_DIR = candidate;
+      DB_FILE = path.join(DATA_DIR, "database.json");
+      return;
+    } catch (dataDirError) {
+      console.warn(`Could not use data directory "${candidate}" (${dataDirError.code}).`);
+    }
+  }
+
+  throw new Error("No writable data directory is available.");
 }
 
 function readDb() {
