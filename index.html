@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bean & Bloom Coffee</title>
+  <meta name="description" content="Coffee shop website with online ordering, table booking, customer accounts, and admin management.">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Bean & Bloom home">
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span>Bean & Bloom</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Open menu</span>
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+      <a href="#menu">Order</a>
+      <a href="#booking">Book</a>
+      <a href="#account">Login</a>
+      <a href="#support">Support</a>
+      <a href="#admin">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Specialty coffee and online ordering</p>
+        <h1>Bean & Bloom Coffee</h1>
+        <p>Order coffee and bakery items in LKR or USD, reserve a table, register as a customer, and contact support through WhatsApp or email.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#menu">Start order</a>
+          <a class="button secondary" href="#booking">Book a table</a>
+        </div>
+      </div>
+      <div class="hero-hours" aria-label="Opening hours">
+        <span>Open daily</span>
+        <strong>7:00 AM - 8:00 PM</strong>
+      </div>
+    </section>
+
+    <section class="quick-info" aria-label="Shop highlights">
+      <div><span>Currency</span><strong>LKR + USD</strong></div>
+      <div><span>Orders</span><strong>WhatsApp ready</strong></div>
+      <div><span>Support</span><strong>WhatsApp + email</strong></div>
+    </section>
+
+    <section id="menu" class="section menu-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Order online</p>
+          <h2>Menu</h2>
+        </div>
+        <div class="currency-switch" aria-label="Currency selector">
+          <button class="tab active" type="button" data-currency="LKR">LKR</button>
+          <button class="tab" type="button" data-currency="USD">USD</button>
+        </div>
+      </div>
+
+      <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+        <button class="tab active" type="button" data-filter="all">All</button>
+        <button class="tab" type="button" data-filter="coffee">Coffee</button>
+        <button class="tab" type="button" data-filter="tea">Tea</button>
+        <button class="tab" type="button" data-filter="bakery">Bakery</button>
+      </div>
+
+      <div class="order-layout">
+        <div class="menu-grid" id="menu-grid"></div>
+        <aside class="cart-panel" aria-label="Order cart">
+          <h3>Your order</h3>
+          <div id="cart-items" class="cart-items"></div>
+          <div class="cart-total">
+            <span>Total</span>
+            <strong id="cart-total">LKR 0</strong>
+          </div>
+          <form id="order-form" class="compact-form">
+            <label>
+              Name
+              <input type="text" name="customerName" required>
+            </label>
+            <label>
+              Phone / WhatsApp
+              <input type="tel" name="phone" placeholder="+94..." required>
+            </label>
+            <label>
+              Delivery method
+              <select name="deliveryMethod" required>
+                <option>Pickup</option>
+                <option>Table service</option>
+                <option>Delivery</option>
+              </select>
+            </label>
+            <label>
+              Notes
+              <textarea name="notes" rows="3" placeholder="Sugar level, address, or special request"></textarea>
+            </label>
+            <button class="button primary" type="submit">Place order</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="booking" class="section booking-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Table booking</p>
+          <h2>Reserve a table</h2>
+        </div>
+        <p class="section-note">Bookings are saved to the admin panel with status tracking.</p>
+      </div>
+      <form class="wide-form" id="booking-form">
+        <label>Name<input type="text" name="name" required></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label>Phone<input type="tel" name="phone" required></label>
+        <label>Guests
+          <select name="guests" required>
+            <option value="">Select guests</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
+          </select>
+        </label>
+        <label>Date<input type="date" name="date" required></label>
+        <label>Time<input type="time" name="time" required></label>
+        <label class="full">Notes<textarea name="notes" rows="3" placeholder="Indoor, outdoor, birthday, etc."></textarea></label>
+        <button class="button primary" type="submit">Request booking</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="account" class="section account-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Customer access</p>
+          <h2>Login or register</h2>
+        </div>
+        <button class="button secondary dark hidden" id="logout-button" type="button">Logout</button>
+      </div>
+      <div class="auth-layout">
+        <form class="auth-form" id="login-form">
+          <h3>Login</h3>
+          <label>Email<input type="email" name="email" required></label>
+          <label>Password<input type="password" name="password" required></label>
+          <button class="button primary" type="submit">Login</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <form class="auth-form" id="register-form">
+          <h3>Register</h3>
+          <label>Full name<input type="text" name="name" required></label>
+          <label>Email<input type="email" name="email" required></label>
+          <label>Phone / WhatsApp<input type="tel" name="phone" required></label>
+          <label>Password<input type="password" name="password" minlength="8" required></label>
+          <button class="button secondary dark" type="submit">Create account</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="support" class="support-section">
+      <div class="support-panel">
+        <p class="eyebrow">Customer support</p>
+        <h2>Talk to us</h2>
+        <p>Orders create a WhatsApp-ready message for the shop. You can also contact support directly.</p>
+        <div class="support-actions">
+          <a class="button primary" id="whatsapp-support" href="https://wa.me/94771813023" target="_blank" rel="noopener">WhatsApp support</a>
+          <a class="button secondary" href="mailto:umarxgamer04@gmail.com">umarxgamer04@gmail.com</a>
+        </div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=80" alt="Coffee bar with cups and espresso equipment">
+    </section>
+
+    <section id="admin" class="section admin-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Admin panel</p>
+          <h2>Manage website</h2>
+        </div>
+        <button class="button secondary dark hidden" id="admin-refresh" type="button">Refresh</button>
+      </div>
+
+      <div class="admin-locked" id="admin-locked">
+        <h3>Admin login required</h3>
+        <p>Login with the admin email and password to manage orders, bookings, users, menu items, and reports.</p>
+        <a class="button primary" href="#account">Go to login</a>
+      </div>
+
+      <div class="admin-panel hidden" id="admin-panel">
+        <div class="dashboard-grid" id="report-cards"></div>
+
+        <div class="admin-tools">
+          <form class="admin-form" id="menu-form">
+            <h3>Add / update menu item</h3>
+            <input type="hidden" name="id">
+            <label>Name<input type="text" name="name" required></label>
+            <label>Category
+              <select name="category" required>
+                <option value="coffee">Coffee</option>
+                <option value="tea">Tea</option>
+                <option value="bakery">Bakery</option>
+              </select>
+            </label>
+            <label>Price LKR<input type="number" name="priceLkr" min="0" step="1" required></label>
+            <label>Price USD<input type="number" name="priceUsd" min="0" step="0.01" required></label>
+            <label class="full">Description<textarea name="description" rows="2" required></textarea></label>
+            <label class="full">Image URL<input type="url" name="imageUrl" required></label>
+            <button class="button primary" type="submit">Save menu item</button>
+            <button class="button secondary dark" type="button" id="menu-form-clear">Clear</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="table-card">
+            <h3>Menu items</h3>
+            <div class="table-wrap"><table><thead><tr><th>Name</th><th>Prices</th><th>Action</th></tr></thead><tbody id="admin-menu-table"></tbody></table></div>
+          </div>
+        </div>
+
+        <div class="admin-tables">
+          <section class="table-card">
+            <h3>Orders</h3>
+            <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="admin-orders-table"></tbody></table></div>
+          </section>
+          <section class="table-card">
+            <h3>Bookings</h3>
+            <div class="table-wrap"><table><thead><tr><th>Name</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="admin-bookings-table"></tbody></table></div>
+          </section>
+          <section class="table-card">
+            <h3>Users</h3>
+            <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Action</th></tr></thead><tbody id="admin-users-table"></tbody></table></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Bean & Bloom Coffee</span>
+    <span>WhatsApp: +94 77 181 3023 | Email: umarxgamer04@gmail.com</span>
+  </footer>
+
+  <dialog id="message-dialog">
+    <form method="dialog">
+      <h3>Order sent to the website</h3>
+      <p id="message-dialog-text"></p>
+      <div class="dialog-actions">
+        <a class="button primary" id="message-dialog-link" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <button class="button secondary dark" type="submit">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

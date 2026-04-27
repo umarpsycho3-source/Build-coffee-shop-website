@@ -1,0 +1,10 @@
+{
+  "name": "coffee-shop-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Coffee shop website with ordering, booking, customer login, and admin management.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

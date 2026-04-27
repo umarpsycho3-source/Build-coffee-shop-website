@@ -1,0 +1,142 @@
+{
+  "users": [
+    {
+      "id": "043eb2fa-9b3b-4a5a-b8e3-a74ba64b1b89",
+      "name": "Coffee Shop Admin",
+      "email": "umarxgamer04@gmail.com",
+      "phone": "+94 77 181 3023",
+      "role": "admin",
+      "passwordHash": "scrypt:803c32677fadd706352bee1e7ca23da0:e1e637cbc27a84e99ed9400fb225326505eb84b6905c8d31dd9362ce0056da6a8bf2c2c98c7ff1ac982278e8a1ab7a9a034407edc51da1edc002976997bab3b7",
+      "createdAt": "2026-04-27T09:47:19.238Z"
+    },
+    {
+      "id": "11afdc61-c90f-4311-9534-6cff02620c41",
+      "name": "Umar Psycho",
+      "email": "umarpsycho3@gmail.com",
+      "phone": "+94764633023",
+      "role": "customer",
+      "passwordHash": "scrypt:9445a3fe8067fb1cc453f61f25b4339e:37045810430339dda00ebe9caab9fdebaae4b98bd2e9c001b49116c6af3aa1f29060ac00f9254e42a138dd65e08c38ced44d9c9d7097830db956b0c94c3b91ff",
+      "createdAt": "2026-04-27T10:05:50.749Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "11e38558-ab47-418f-9953-fee20f368241",
+      "userId": "043eb2fa-9b3b-4a5a-b8e3-a74ba64b1b89",
+      "createdAt": "2026-04-27T09:59:08.252Z",
+      "expiresAt": "2026-04-27T21:59:08.252Z"
+    },
+    {
+      "id": "4f62620a-c344-4646-9265-f618f7f497d9",
+      "userId": "043eb2fa-9b3b-4a5a-b8e3-a74ba64b1b89",
+      "createdAt": "2026-04-27T09:59:21.565Z",
+      "expiresAt": "2026-04-27T21:59:21.565Z"
+    },
+    {
+      "id": "a3b6c8ec-11de-4adb-859f-a267709e2988",
+      "userId": "043eb2fa-9b3b-4a5a-b8e3-a74ba64b1b89",
+      "createdAt": "2026-04-27T09:59:29.007Z",
+      "expiresAt": "2026-04-27T21:59:29.007Z"
+    },
+    {
+      "id": "6639bef1-65b9-4c38-9c6d-a8fcc515e000",
+      "userId": "11afdc61-c90f-4311-9534-6cff02620c41",
+      "createdAt": "2026-04-27T10:05:50.750Z",
+      "expiresAt": "2026-04-27T22:05:50.750Z"
+    },
+    {
+      "id": "ee45cb93-e788-445a-a14d-f841f7d5fb71",
+      "userId": "043eb2fa-9b3b-4a5a-b8e3-a74ba64b1b89",
+      "createdAt": "2026-04-27T10:06:54.871Z",
+      "expiresAt": "2026-04-27T22:06:54.871Z"
+    }
+  ],
+  "menu": [
+    {
+      "id": "menu_latte",
+      "name": "Velvet Latte",
+      "category": "coffee",
+      "description": "Double espresso, steamed milk, soft microfoam.",
+      "priceLkr": 1550,
+      "priceUsd": 4.8,
+      "imageUrl": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "menu_pourover",
+      "name": "Pour Over",
+      "category": "coffee",
+      "description": "Rotating single origin brewed to order.",
+      "priceLkr": 1680,
+      "priceUsd": 5.2,
+      "imageUrl": "https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "menu_coldbrew",
+      "name": "Cold Brew Cream",
+      "category": "coffee",
+      "description": "Slow-steeped coffee with vanilla cream.",
+      "priceLkr": 1810,
+      "priceUsd": 5.6,
+      "imageUrl": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "menu_jasmine",
+      "name": "Jasmine Green",
+      "category": "tea",
+      "description": "Fragrant loose leaf tea with a clean finish.",
+      "priceLkr": 1420,
+      "priceUsd": 4.4,
+      "imageUrl": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "menu_matcha",
+      "name": "Matcha Tonic",
+      "category": "tea",
+      "description": "Ceremonial matcha, citrus, sparkling water.",
+      "priceLkr": 1910,
+      "priceUsd": 5.9,
+      "imageUrl": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "menu_croissant",
+      "name": "Butter Croissant",
+      "category": "bakery",
+      "description": "Flaky laminated pastry baked every morning.",
+      "priceLkr": 1260,
+      "priceUsd": 3.9,
+      "imageUrl": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=80"
+    }
+  ],
+  "orders": [
+    {
+      "id": "63f02719-3bcc-4237-8bba-240dac27482a",
+      "orderNumber": "OR-0001",
+      "userId": "11afdc61-c90f-4311-9534-6cff02620c41",
+      "customerName": "Umar Psycho",
+      "phone": "+94764633023",
+      "deliveryMethod": "Pickup",
+      "notes": "Make it qucik",
+      "status": "Pending",
+      "createdAt": "2026-04-27T10:06:15.238Z",
+      "currency": "LKR",
+      "items": [
+        {
+          "id": "menu_pourover",
+          "name": "Pour Over",
+          "qty": 2,
+          "price": 1680,
+          "lineTotal": 3360
+        },
+        {
+          "id": "menu_croissant",
+          "name": "Butter Croissant",
+          "qty": 1,
+          "price": 1260,
+          "lineTotal": 1260
+        }
+      ],
+      "total": 4620
+    }
+  ],
+  "bookings": []
+}
